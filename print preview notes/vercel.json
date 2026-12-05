@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/paper-sizes", "destination": "/paper-sizes.html" },
+    { "source": "/print-issues", "destination": "/print-issues.html" },
+    { "source": "/preview-lab", "destination": "/preview-lab.html" },
+    { "source": "/log-issue", "destination": "/log-issue.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print Issues — Cut-off Text, Blank Pages & Awkward Breaks | Print Preview Notes</title>
+  <meta name="description" content="Interactive demonstrations of three common print layout problems: cut-off text, unwanted blank pages and awkward page breaks, each shown beside a corrected preview.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/tokens.css?v=3">
+  <link rel="stylesheet" href="/css/layout.css?v=3">
+  <link rel="stylesheet" href="/css/components.css?v=3">
+  <link rel="stylesheet" href="/css/pages.css?v=3">
+  <link rel="stylesheet" href="/css/animations.css?v=3">
+  <script type="module" src="/js/print-issues.js?v=3"></script>
+</head>
+<body data-page="issues">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Print Preview Notes — Print layout intelligence. Go to home page.">
+        <span class="brand__mark"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>
+        <span>
+          <span class="brand__name">Print Preview Notes</span>
+          <span class="brand__tag">Print layout intelligence</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="status-pill"><span class="status-pill__dot"></span>Print Preview Lab</span>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" aria-hidden="true" inert>
+      <div class="container site-nav__inner">
+        <div class="nav-grid">
+          <a class="nav-link" data-nav="home" href="index.html"><span class="nav-link__num">01</span><span class="nav-link__title">Home</span><span class="nav-link__desc">See the page before the paper</span></a>
+          <a class="nav-link" data-nav="paper" href="paper-sizes.html"><span class="nav-link__num">02</span><span class="nav-link__title">Paper Sizes</span><span class="nav-link__desc">A4 and Letter side by side</span></a>
+          <a class="nav-link" data-nav="issues" href="print-issues.html"><span class="nav-link__num">03</span><span class="nav-link__title">Print Issues</span><span class="nav-link__desc">Three familiar layout failures</span></a>
+          <a class="nav-link" data-nav="lab" href="preview-lab.html"><span class="nav-link__num">04</span><span class="nav-link__title">Preview Lab</span><span class="nav-link__desc">Interactive page inspection</span></a>
+          <a class="nav-link" data-nav="log" href="log-issue.html"><span class="nav-link__num">05</span><span class="nav-link__title">Log an Issue</span><span class="nav-link__desc">Report what you noticed</span></a>
+          <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="nav-link__num">06</span><span class="nav-link__title">Insights Dashboard</span><span class="nav-link__desc">Patterns across all reports</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <div class="page-intro__row">
+          <div>
+            <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Print Issues</span></div>
+            <p class="eyebrow">Issue atlas 03</p>
+            <h1>Three ways a good page goes wrong.</h1>
+          </div>
+          <a class="btn btn--primary" href="preview-lab.html">Inspect in the Lab <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="lede">Select an issue below to see it happen on the same sample document. Drag the slider to compare the broken layout with its corrected version.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="issue-card-grid">
+          <button class="issue-card is-active" type="button" data-issue-card="cutoff" id="cutoff" aria-pressed="true" data-reveal>
+            <div class="issue-card__head"><span class="issue-card__num">ISSUE 01</span><span class="card__icon card__icon--warn" style="width:34px;height:34px;margin:0;font-size:.95rem">✂</span></div>
+            <h2 class="issue-card__title">Cut-off text</h2>
+            <p class="issue-card__text">Text or other content extends beyond the printable area and is clipped at the page boundary.</p>
+            <div class="issue-card__foot"><span>View demonstration</span><span class="issue-card__arrow">→</span></div>
+          </button>
+          <button class="issue-card" type="button" data-issue-card="blank" id="blank" aria-pressed="false" data-reveal>
+            <div class="issue-card__head"><span class="issue-card__num">ISSUE 02</span><span class="card__icon card__icon--warn" style="width:34px;height:34px;margin:0;font-size:.95rem">□</span></div>
+            <h2 class="issue-card__title">Blank page</h2>
+            <p class="issue-card__text">An unwanted blank sheet appears from page-break rules, excess spacing or layout behaviour.</p>
+            <div class="issue-card__foot"><span>View demonstration</span><span class="issue-card__arrow">→</span></div>
+          </button>
+          <button class="issue-card" type="button" data-issue-card="awkward" id="awkward" aria-pressed="false" data-reveal>
+            <div class="issue-card__head"><span class="issue-card__num">ISSUE 03</span><span class="card__icon" style="width:34px;height:34px;margin:0;font-size:.95rem">⇄</span></div>
+            <h2 class="issue-card__title">Awkward break</h2>
+            <p class="issue-card__text">A heading, image, paragraph or table splits across pages in an unpleasant way.</p>
+            <div class="issue-card__foot"><span>View demonstration</span><span class="issue-card__arrow">→</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="demonstration">
+      <div class="container">
+        <div class="issue-demo">
+          <div class="issue-demo__stage animate-in">
+            <div class="notice notice--info" style="margin-bottom:16px"><span class="notice__icon" aria-hidden="true">i</span><span>Drag the divider or use the slider to wipe between the affected page and the corrected page. This is a demonstration, not real browser print output.</span></div>
+
+            <div class="compare">
+              <div class="compare__layers">
+                <div class="compare__layer compare__layer--after">
+                  <div id="issueAfterPaper" role="img" aria-label="Corrected sample document preview"></div>
+                </div>
+                <div class="compare__layer compare__layer--before">
+                  <div id="issueBeforePaper" role="img" aria-label="Sample document preview with the selected print issue"></div>
+                </div>
+                <div class="compare__handle" aria-hidden="true"></div>
+                <label class="visually-hidden" for="compareRange">Before and after comparison slider</label>
+                <input class="compare__range" id="compareRange" type="range" min="0" max="100" value="50" data-compare-range>
+                <div class="compare__labels" aria-hidden="true">
+                  <span class="compare__label compare__label--before">BEFORE · ISSUE</span>
+                  <span class="compare__label compare__label--after">AFTER · CORRECTED</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cluster" style="justify-content:space-between;margin-top:18px">
+              <div class="cluster">
+                <button class="btn btn--ghost btn--icon" type="button" data-demo-prev aria-label="Previous page">←</button>
+                <span class="page-counter" data-demo-counter>Page 1 of 2</span>
+                <button class="btn btn--ghost btn--icon" type="button" data-demo-next aria-label="Next page">→</button>
+              </div>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare-reset>Reset slider</button>
+            </div>
+            <p class="paper-caption"><strong>Demo updated:</strong> <span data-demo-updated>—</span> <span class="sep">/</span> A4 sample sheet</p>
+          </div>
+
+          <aside class="card issue-detail animate-in animate-in--2" aria-live="polite">
+            <div>
+              <p class="eyebrow eyebrow--plain">Selected issue</p>
+              <h2 class="issue-detail__title" data-issue-title>Cut-off text</h2>
+            </div>
+            <p class="issue-detail__text" data-issue-text></p>
+            <div>
+              <p class="dimension-card__label" style="margin-bottom:10px">What you are seeing</p>
+              <ul class="issue-detail__list" data-issue-list></ul>
+            </div>
+            <div class="issue-detail__fix" data-issue-fix></div>
+            <div class="cluster">
+              <a class="btn btn--primary btn--sm" data-issue-report-link href="log-issue.html?issue=cutoff&amp;paper=A4">Report this issue →</a>
+              <a class="btn btn--ghost btn--sm" href="preview-lab.html">Open in lab</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight section--rule">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy" data-reveal>
+            <p class="eyebrow">The fix, in practice</p>
+            <h2 class="section-title">A corrected page is a deliberate page.</h2>
+            <p class="section-sub">None of these issues need a different printer. They need a layout that respects the fixed size of the sheet and keeps related content together.</p>
+          </div>
+        </div>
+        <div class="corrected-strip">
+          <div class="card" style="padding:24px" data-reveal>
+            <span class="chip chip--warn">Before</span>
+            <h3 style="font-size:1.15rem;margin:14px 0 8px">Content forced outside the frame</h3>
+            <p class="card__text">A single long heading, a stray break or a spacer block is enough to disturb an otherwise careful document.</p>
+          </div>
+          <div class="card" style="padding:24px" data-reveal>
+            <span class="chip chip--ok">After</span>
+            <h3 style="font-size:1.15rem;margin:14px 0 8px">Margins and rhythm restored</h3>
+            <p class="card__text">Safe widths, controlled breaks and headings kept with their content produce a page the reader barely has to think about.</p>
+          </div>
+        </div>
+        <div class="cluster" style="margin-top:26px">
+          <a class="btn btn--primary" href="log-issue.html">Log a Print Layout Issue <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="dashboard.html">See what others reported</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" alt="" width="40" height="40">
+        <div>
+          <div class="footer-brand__name">Print Preview Notes</div>
+          <p>A practical field guide to print layouts, paper formats and the page breaks that go wrong.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="paper-sizes.html">Paper Sizes</a></li>
+          <li><a href="print-issues.html">Print Issues</a></li>
+          <li><a href="preview-lab.html">Preview Lab</a></li>
+          <li><a href="log-issue.html">Log an Issue</a></li>
+          <li><a href="dashboard.html">Insights Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>About this demo</h3>
+        <ul>
+          <li>Fictional sample document</li>
+          <li>A4 &amp; Letter comparisons</li>
+          <li>Issue reporting &amp; trends</li>
+          <li><a href="preview-lab.html">Open the lab →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Print Preview Notes. All rights reserved.</span>
+      <span class="demo-note">Demonstration previews — not actual browser print output.</span>
+    </div>
+  </footer>
+</body>
+</html>

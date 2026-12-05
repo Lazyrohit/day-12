@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insights Dashboard — Print Issue Trends | Print Preview Notes</title>
+  <meta name="description" content="Review reported print layout issues by type and paper format, track the last seven days and browse the most recent reports.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/tokens.css?v=3">
+  <link rel="stylesheet" href="/css/layout.css?v=3">
+  <link rel="stylesheet" href="/css/components.css?v=3">
+  <link rel="stylesheet" href="/css/pages.css?v=3">
+  <link rel="stylesheet" href="/css/animations.css?v=3">
+  <script type="module" src="/js/dashboard.js?v=3"></script>
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Print Preview Notes — Print layout intelligence. Go to home page.">
+        <span class="brand__mark"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>
+        <span>
+          <span class="brand__name">Print Preview Notes</span>
+          <span class="brand__tag">Print layout intelligence</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="status-pill"><span class="status-pill__dot"></span>Print Preview Lab</span>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" aria-hidden="true" inert>
+      <div class="container site-nav__inner">
+        <div class="nav-grid">
+          <a class="nav-link" data-nav="home" href="index.html"><span class="nav-link__num">01</span><span class="nav-link__title">Home</span><span class="nav-link__desc">See the page before the paper</span></a>
+          <a class="nav-link" data-nav="paper" href="paper-sizes.html"><span class="nav-link__num">02</span><span class="nav-link__title">Paper Sizes</span><span class="nav-link__desc">A4 and Letter side by side</span></a>
+          <a class="nav-link" data-nav="issues" href="print-issues.html"><span class="nav-link__num">03</span><span class="nav-link__title">Print Issues</span><span class="nav-link__desc">Three familiar layout failures</span></a>
+          <a class="nav-link" data-nav="lab" href="preview-lab.html"><span class="nav-link__num">04</span><span class="nav-link__title">Preview Lab</span><span class="nav-link__desc">Interactive page inspection</span></a>
+          <a class="nav-link" data-nav="log" href="log-issue.html"><span class="nav-link__num">05</span><span class="nav-link__title">Log an Issue</span><span class="nav-link__desc">Report what you noticed</span></a>
+          <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="nav-link__num">06</span><span class="nav-link__title">Insights Dashboard</span><span class="nav-link__desc">Patterns across all reports</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Insights Dashboard</span></div>
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow">Insights 06</p>
+            <div class="dashboard-head__title">
+              <span class="live-dot" id="dataBadge" aria-hidden="true"></span>
+              <h1>Insights dashboard.</h1>
+            </div>
+          </div>
+          <div class="cluster">
+            <span class="chip" id="lastUpdated">Loading…</span>
+            <button class="btn btn--ghost btn--sm" type="button" id="refreshBtn">↻ Refresh</button>
+            <a class="btn btn--primary btn--sm" href="log-issue.html">Log an issue →</a>
+          </div>
+        </div>
+        <p class="lede">A live view of reported print-layout problems: which issues appear most often, how they split between A4 and Letter, and what has been logged recently.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:8px">
+      <div class="container dashboard-stack">
+        <div class="notice notice--info" id="dataNotice" hidden><span class="notice__icon" aria-hidden="true">i</span><span>Demonstration data — connect a Neon database to collect live reports.</span></div>
+
+        <div class="kpi-grid" id="kpiGrid" aria-live="polite">
+          <div class="card kpi"><div class="kpi__label">Loading metrics…</div><div class="kpi__value">—</div></div>
+        </div>
+
+        <div class="dash-section-head"><h2>Patterns</h2><span>Based on all available reports</span></div>
+        <div class="chart-grid">
+          <article class="card chart-panel">
+            <h3>Issues by type</h3>
+            <p class="chart-panel__sub">Which layout problem appears most often</p>
+            <div id="typeBars"></div>
+          </article>
+          <article class="card chart-panel">
+            <h3>Paper format split</h3>
+            <p class="chart-panel__sub">A4 versus Letter across all reports</p>
+            <div class="donut-wrap">
+              <div class="donut" id="paperDonut" role="img" aria-label="Donut chart of A4 and Letter report shares">
+                <div class="donut__center" id="donutCenter"><b>0</b><span>reports</span></div>
+              </div>
+              <div class="donut-legend" id="donutLegend"></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card chart-panel">
+          <h3>Last seven days</h3>
+          <p class="chart-panel__sub">Reports logged per day</p>
+          <div class="trend" id="trendChart" role="img" aria-label="Bar chart of reports over the last seven days"></div>
+        </article>
+
+        <div class="dash-section-head"><h2>Recent reports</h2><span>Newest first · up to eight entries</span></div>
+        <div class="table-wrap" id="tableWrap">
+          <table class="data-table">
+            <thead><tr><th>Receipt</th><th>Logged</th><th>Paper</th><th>Issue</th></tr></thead>
+            <tbody id="recentBody"></tbody>
+          </table>
+        </div>
+        <div class="card empty-state" id="emptyState" hidden>
+          <div class="empty-state__icon" aria-hidden="true">▤</div>
+          <h3>No reports yet</h3>
+          <p>Once a print layout issue is logged it will appear here with its paper size, severity and page number.</p>
+          <a class="btn btn--primary" href="log-issue.html">Log the first issue →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" alt="" width="40" height="40">
+        <div>
+          <div class="footer-brand__name">Print Preview Notes</div>
+          <p>A practical field guide to print layouts, paper formats and the page breaks that go wrong.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="paper-sizes.html">Paper Sizes</a></li>
+          <li><a href="print-issues.html">Print Issues</a></li>
+          <li><a href="preview-lab.html">Preview Lab</a></li>
+          <li><a href="log-issue.html">Log an Issue</a></li>
+          <li><a href="dashboard.html">Insights Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>About this demo</h3>
+        <ul>
+          <li>Fictional sample document</li>
+          <li>A4 &amp; Letter comparisons</li>
+          <li>Issue reporting &amp; trends</li>
+          <li><a href="preview-lab.html">Open the lab →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Print Preview Notes. All rights reserved.</span>
+      <span class="demo-note">Demonstration previews — not actual browser print output.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Motion: paper 3D, page flips, curl, soft UI transitions
+   All decorative motion is disabled under prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes pageFlip {
+  0%   { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+  38%  { transform: rotateY(-14deg) rotateX(3deg) scale(.985); box-shadow: 14px 20px 40px rgba(27,34,49,.12); }
+  50%  { transform: rotateY(-88deg) rotateX(1deg) scale(.94); }
+  62%  { transform: rotateY(14deg) rotateX(2deg) scale(.985); }
+  100% { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+}
+
+@keyframes paperLiftIn {
+  0%   { filter: brightness(.97); }
+  40%  { filter: brightness(1.01); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes curlOpen {
+  0%   { transform: scale(1.6) rotate(-8deg); opacity: 0; }
+  45%  { opacity: .9; }
+  100% { transform: scale(1) rotate(0); opacity: .85; }
+}
+
+@keyframes cutReveal {
+  0%   { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes foldLine {
+  0%   { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes warnPulse {
+  0%, 100% { box-shadow: 0 4px 10px rgba(178,58,58,.25); transform: translateY(0); }
+  50%      { box-shadow: 0 6px 18px rgba(178,58,58,.4); transform: translateY(-2px); }
+}
+/* keep the centred blank-page marker centred while it pulses */
+.issue-mark--blank { animation: none; }
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(47,122,90,.15); }
+  50%      { box-shadow: 0 0 0 8px rgba(47,122,90,.04); }
+}
+.live-dot--demo { animation-name: livePulseWarn; }
+@keyframes livePulseWarn {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(184,85,46,.15); }
+  50%      { box-shadow: 0 0 0 8px rgba(184,85,46,.04); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(10px) scale(.98); }
+}
+
+@keyframes drawRule { to { transform: scaleX(1); } }
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+/* Smooth issue-swap transition */
+.paper-stage.is-switching { opacity: 0; transform: translateY(10px) scale(.99); }
+.paper-stage { transition: opacity .25s var(--ease), transform .25s var(--ease); }
+
+/* Scroll reveal */
+[data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+[data-reveal].is-revealed { opacity: 1; transform: none; }
+
+/* Staggered entrance for page content */
+.animate-in { animation: fadeUp .6s var(--ease) both; }
+.animate-in--1 { animation-delay: .05s; }
+.animate-in--2 { animation-delay: .12s; }
+.animate-in--3 { animation-delay: .19s; }
+.animate-in--4 { animation-delay: .26s; }
+
+/* Cut/fold demonstration for the cut-off illustration */
+.paper-stage.is-cutting .doc-h1--cutoff { animation: cutReveal .7s var(--ease) both; }
+.paper-stage.is-cutting .paper-curl { animation: curlOpen .8s var(--ease) both; }
+.cut-fold-line {
+  position: absolute;
+  top: 58px; bottom: 46px;
+  right: 60px;
+  width: 2px;
+  z-index: 6;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--danger) 0 7px, transparent 7px 13px);
+  transform-origin: top;
+  display: none;
+}
+.paper-stage.show-cutline .cut-fold-line { display: block; animation: foldLine .6s var(--ease) both; }
+
+/* --------------------------------------------------------------------------
+   Reduced motion: keep every interaction usable, remove decorative movement
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .paper-stage:hover .paper-page { --lift: 0px; --rx: 0deg; }
+  .paper-stage:hover .stack-sheet { transform: none; }
+}
+
+/* Mobile: lighter 3D, no perspective tilt that could cause horizontal scroll */
+@media (max-width: 640px) {
+  .paper-stage { perspective: 900px; }
+  .paper-stage:hover .paper-page { --lift: -3px; --rx: 0deg; }
+  .paper-stack { inset: 8px 6px -8px; }
+  .stack-sheet--1 { transform: translate3d(-4px, 5px, -6px) rotate(-.8deg); }
+  .stack-sheet--2 { transform: translate3d(-2px, 2px, -3px) rotate(-.4deg); }
+  .stack-sheet--3 { transform: translate3d(3px, -1px, -2px) rotate(.3deg); }
+  .paper-curl { width: 60px; height: 60px; }
+}

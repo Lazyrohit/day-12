@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log a Print Layout Issue | Print Preview Notes</title>
+  <meta name="description" content="Report a print layout problem: choose A4 or Letter, identify cut-off text, a blank page or an awkward break, and record where it happened.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/tokens.css?v=3">
+  <link rel="stylesheet" href="/css/layout.css?v=3">
+  <link rel="stylesheet" href="/css/components.css?v=3">
+  <link rel="stylesheet" href="/css/pages.css?v=3">
+  <link rel="stylesheet" href="/css/animations.css?v=3">
+  <script type="module" src="/js/log-issue.js?v=3"></script>
+</head>
+<body data-page="log">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Print Preview Notes — Print layout intelligence. Go to home page.">
+        <span class="brand__mark"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>
+        <span>
+          <span class="brand__name">Print Preview Notes</span>
+          <span class="brand__tag">Print layout intelligence</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="status-pill"><span class="status-pill__dot"></span>Print Preview Lab</span>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" aria-hidden="true" inert>
+      <div class="container site-nav__inner">
+        <div class="nav-grid">
+          <a class="nav-link" data-nav="home" href="index.html"><span class="nav-link__num">01</span><span class="nav-link__title">Home</span><span class="nav-link__desc">See the page before the paper</span></a>
+          <a class="nav-link" data-nav="paper" href="paper-sizes.html"><span class="nav-link__num">02</span><span class="nav-link__title">Paper Sizes</span><span class="nav-link__desc">A4 and Letter side by side</span></a>
+          <a class="nav-link" data-nav="issues" href="print-issues.html"><span class="nav-link__num">03</span><span class="nav-link__title">Print Issues</span><span class="nav-link__desc">Three familiar layout failures</span></a>
+          <a class="nav-link" data-nav="lab" href="preview-lab.html"><span class="nav-link__num">04</span><span class="nav-link__title">Preview Lab</span><span class="nav-link__desc">Interactive page inspection</span></a>
+          <a class="nav-link" data-nav="log" href="log-issue.html"><span class="nav-link__num">05</span><span class="nav-link__title">Log an Issue</span><span class="nav-link__desc">Report what you noticed</span></a>
+          <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="nav-link__num">06</span><span class="nav-link__title">Insights Dashboard</span><span class="nav-link__desc">Patterns across all reports</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Log an Issue</span></div>
+        <p class="eyebrow">Report 05</p>
+        <h1>Found a Print Layout Problem?</h1>
+        <p class="lede">Select the paper size and identify the issue you noticed. A short description and the page number are enough to make the report useful to everyone who prints the document next.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container log-layout">
+        <div>
+          <div id="formPanel" class="card form-panel animate-in">
+            <form id="issueForm" novalidate>
+              <div class="section-head" style="margin-bottom:22px">
+                <div class="section-head__copy">
+                  <h2 style="font-size:1.5rem">Issue details</h2>
+                  <p class="section-sub" style="font-size:.9rem">Fields marked with an asterisk are required.</p>
+                </div>
+              </div>
+
+              <div class="field" id="paperGroup">
+                <span class="field__label" id="paperLabel">Paper size <span class="req">*</span></span>
+                <div class="choice-grid" role="radiogroup" aria-labelledby="paperLabel">
+                  <label class="choice"><input type="radio" name="paperSize" value="A4" checked><span class="choice__title">A4</span><span class="choice__desc">210 × 297 mm · taller sheet</span></label>
+                  <label class="choice"><input type="radio" name="paperSize" value="Letter"><span class="choice__title">Letter</span><span class="choice__desc">8.5 × 11 in · wider sheet</span></label>
+                </div>
+                <div class="field__error" aria-live="polite"></div>
+              </div>
+
+              <div class="form-divider"></div>
+
+              <div class="field" id="issueGroup">
+                <span class="field__label" id="issueLabel">What did you notice? <span class="req">*</span></span>
+                <div class="choice-grid" role="radiogroup" aria-labelledby="issueLabel">
+                  <label class="choice"><input type="radio" name="issueType" value="cutoff" checked><span class="choice__title">Cut-off text</span><span class="choice__desc">Content clipped at the edge</span></label>
+                  <label class="choice"><input type="radio" name="issueType" value="blank"><span class="choice__title">Blank page</span><span class="choice__desc">An unwanted empty sheet</span></label>
+                  <label class="choice"><input type="radio" name="issueType" value="awkward"><span class="choice__title">Awkward break</span><span class="choice__desc">Heading or content splits</span></label>
+                </div>
+                <div class="field__error" aria-live="polite"></div>
+              </div>
+
+              <div class="form-divider"></div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="severity">Severity</label>
+                  <select id="severity" name="severity">
+                    <option value="low">Low — minor annoyance</option>
+                    <option value="medium" selected>Medium — needs attention</option>
+                    <option value="high">High — unusable output</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="page">Page number <span class="req">*</span></label>
+                  <input id="page" name="page" type="number" min="1" max="50" step="1" value="1" inputmode="numeric">
+                  <div class="field__error" aria-live="polite"></div>
+                </div>
+                <div class="field field--full">
+                  <label for="description">Describe the issue <span class="req">*</span></label>
+                  <textarea id="description" name="description" maxlength="600" placeholder="For example: the section heading runs past the right margin and its last word is missing on paper."></textarea>
+                  <div class="cluster" style="justify-content:space-between"><span class="field__hint">What happened, and where on the page?</span><span class="field__hint" id="charCount">0 / 600</span></div>
+                  <div class="field__error" aria-live="polite"></div>
+                </div>
+                <div class="field">
+                  <label for="reporterName">Your name <span class="field__hint" style="font-weight:400">(optional)</span></label>
+                  <input id="reporterName" name="reporterName" type="text" maxlength="80" placeholder="How should we credit the report?">
+                </div>
+                <div class="field">
+                  <label for="reporterEmail">Email <span class="field__hint" style="font-weight:400">(optional)</span></label>
+                  <input id="reporterEmail" name="reporterEmail" type="email" maxlength="120" placeholder="you@example.com">
+                  <div class="field__error" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <button class="btn btn--primary" id="submitBtn" type="submit">Log a print layout issue <span class="btn__arrow" aria-hidden="true">→</span></button>
+                <span class="form-footer__note">Reports are saved directly to the connected Neon PostgreSQL database. A receipt is shown only after the write is confirmed.</span>
+              </div>
+              <p class="field__error" id="formError" role="alert" style="margin-top:14px"></p>
+            </form>
+          </div>
+
+          <div id="successPanel" class="card success-panel animate-in" hidden tabindex="-1">
+            <div class="success-panel__icon" aria-hidden="true">✓</div>
+            <h2>Print layout issue saved.</h2>
+            <p>Your print layout issue has been recorded in the database. It now appears in the insights dashboard alongside the other reports.</p>
+            <div class="success-panel__ref">Receipt: <span id="referenceId">#0</span></div>
+            <div class="notice notice--info" id="demoNotice" style="text-align:left" hidden><span class="notice__icon" aria-hidden="true">i</span><span>Demo mode: no Neon database is connected, so this report was saved in this browser only.</span></div>
+            <div class="success-panel__actions" style="margin-top:22px">
+              <a class="btn btn--primary" href="dashboard.html">View Insights Dashboard <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <button class="btn btn--ghost" type="button" id="resetForm">Log another issue</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="log-side">
+          <div class="card summary-card animate-in animate-in--2">
+            <h3>Report summary</h3>
+            <dl class="summary-list">
+              <div class="summary-list__row"><dt>Paper size</dt><dd data-summary-paper>A4 · 210 × 297 mm</dd></div>
+              <div class="summary-list__row"><dt>Issue type</dt><dd data-summary-issue>Cut-off text</dd></div>
+              <div class="summary-list__row"><dt>Severity</dt><dd data-summary-severity>Medium</dd></div>
+              <div class="summary-list__row"><dt>Page</dt><dd data-summary-page>1</dd></div>
+            </dl>
+          </div>
+
+          <div class="card" style="padding:22px" data-reveal>
+            <p class="dimension-card__label">Before you submit</p>
+            <ul class="issue-detail__list" style="margin-top:14px">
+              <li><span>Check the sheet size in your print dialog first.</span></li>
+              <li><span>Note the page number exactly as it appears in preview.</span></li>
+              <li><span>Describe what is missing or split, not just that it looks wrong.</span></li>
+            </ul>
+          </div>
+
+          <div class="notice"><span class="notice__icon" aria-hidden="true">!</span><span>This reporting tool documents layout demonstrations. It does not send files to a printer or capture documents automatically.</span></div>
+
+          <a class="btn btn--ghost" href="print-issues.html">Review the three issue types →</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" alt="" width="40" height="40">
+        <div>
+          <div class="footer-brand__name">Print Preview Notes</div>
+          <p>A practical field guide to print layouts, paper formats and the page breaks that go wrong.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="paper-sizes.html">Paper Sizes</a></li>
+          <li><a href="print-issues.html">Print Issues</a></li>
+          <li><a href="preview-lab.html">Preview Lab</a></li>
+          <li><a href="log-issue.html">Log an Issue</a></li>
+          <li><a href="dashboard.html">Insights Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>About this demo</h3>
+        <ul>
+          <li>Fictional sample document</li>
+          <li>A4 &amp; Letter comparisons</li>
+          <li>Issue reporting &amp; trends</li>
+          <li><a href="preview-lab.html">Open the lab →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Print Preview Notes. All rights reserved.</span>
+      <span class="demo-note">Demonstration previews — not actual browser print output.</span>
+    </div>
+  </footer>
+</body>
+</html>
